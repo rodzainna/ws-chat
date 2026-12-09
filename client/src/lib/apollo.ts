@@ -1,12 +1,13 @@
 import {
   ApolloClient,
+  ApolloLink,
+  CombinedGraphQLErrors,
   HttpLink,
   InMemoryCache,
-  from,
   gql,
 } from "@apollo/client";
-import { onError } from "@apollo/client/link/error";
-import { Observable } from "@apollo/client/utilities";
+import { ErrorLink } from "@apollo/client/link/error";
+import { Observable } from "rxjs";
 
 const refreshListeners = new Set<() => void>();
 export function onSessionRefreshed(listener: () => void): () => void {
@@ -123,10 +124,10 @@ export function attemptRefresh(): Promise<boolean> {
   return refreshPromise;
 }
 
-const errorLink = onError(({ graphQLErrors, operation, forward }) => {
-  const isAuthError = graphQLErrors?.some(
-    (err) => err.extensions?.code === "UNAUTHENTICATED",
-  );
+const errorLink = new ErrorLink(({ error, operation, forward }) => {
+  const isAuthError =
+    CombinedGraphQLErrors.is(error) &&
+    error.errors.some((err) => err.extensions?.code === "UNAUTHENTICATED");
   if (!isAuthError) return;
 
   return new Observable((observer) => {
@@ -134,7 +135,7 @@ const errorLink = onError(({ graphQLErrors, operation, forward }) => {
       .then((refreshed) => {
         if (!refreshed) {
           beginReauthRecovery("Reconnecting…");
-          observer.error(graphQLErrors?.[0]);
+          observer.error(error);
           return;
         }
         forward(operation).subscribe({
@@ -153,6 +154,6 @@ const httpLink = new HttpLink({
 });
 
 export const apolloClient = new ApolloClient({
-  link: from([errorLink, httpLink]),
+  link: ApolloLink.from([errorLink, httpLink]),
   cache: new InMemoryCache(),
 });

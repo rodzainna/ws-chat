@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import { useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { ROOMS_QUERY } from "@/graphql/queries";
 
 type Room = { id: string; isMember: boolean };

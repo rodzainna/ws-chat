@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { ROOM_MEMBERS_QUERY } from "@/graphql/queries";
 import type { RoomMemberRow } from "@/lib/chat";
 

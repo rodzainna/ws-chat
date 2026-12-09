@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { useParams } from "react-router";
-import { useMutation, useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client/react";
 import { toast } from "sonner";
 import { RoomLabel } from "@/components/chat/RoomLabel";
 import { MembersDialog } from "@/components/chat/MembersDialog";

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { gql, useApolloClient } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useApolloClient } from "@apollo/client/react";
 import {
   attemptRefresh,
   cancelProactiveRefresh,
@@ -52,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       query: ME_QUERY,
       fetchPolicy: "network-only",
     });
-    if (data.me) {
+    if (data?.me) {
       setUser(data.me);
       if (data.accessTokenExpiresAt) {
         scheduleProactiveRefresh(new Date(data.accessTokenExpiresAt).getTime());
@@ -73,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       query: ME_QUERY,
       fetchPolicy: "network-only",
     });
-    setUser(afterRefresh.me);
+    setUser(afterRefresh?.me ?? null);
   }, [client]);
 
   useEffect(() => {
