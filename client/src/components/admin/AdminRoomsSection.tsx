@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { gql, useApolloClient, useMutation } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useApolloClient, useMutation } from "@apollo/client/react";
 import { Loader2Icon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -87,12 +88,13 @@ export function AdminRoomsSection() {
     error,
   } = usePagedConnection<AdminRoom>(
     async (after) => {
-      const result = await client.query<AdminRoomsQueryResult>({
+      const { data } = await client.query<AdminRoomsQueryResult>({
         query: ADMIN_ROOMS_QUERY,
         variables: { first: PAGE_SIZE, after },
         fetchPolicy: "network-only",
       });
-      return result.data.adminRooms;
+      if (!data) throw new Error("The rooms query returned no data");
+      return data.adminRooms;
     },
     PAGE_SIZE,
     refreshKey,

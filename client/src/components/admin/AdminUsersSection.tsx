@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { gql, useApolloClient, useMutation } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useApolloClient, useMutation } from "@apollo/client/react";
 import { Loader2Icon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -133,12 +134,13 @@ export function AdminUsersSection() {
     error,
   } = usePagedConnection<AdminUser>(
     async (after) => {
-      const result = await client.query<UsersQueryResult>({
+      const { data } = await client.query<UsersQueryResult>({
         query: USERS_QUERY,
         variables: { first: PAGE_SIZE, after },
         fetchPolicy: "network-only",
       });
-      return result.data.users;
+      if (!data) throw new Error("The users query returned no data");
+      return data.users;
     },
     PAGE_SIZE,
     refreshKey,
