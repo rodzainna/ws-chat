@@ -8,3 +8,4 @@ server/src/generated/
 .DS_Store
 server/scratch-*.mjs
 *.local.json
+HANDOFF.md
