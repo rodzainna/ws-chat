@@ -54,10 +54,21 @@ export function useRoomMessages(roomId: string | undefined) {
 
   const [fetchOlderMessages] = useLazyQuery<MessagesQueryData>(
     ROOM_MESSAGES_QUERY,
-    {
-      fetchPolicy: "network-only",
-      onCompleted: (older) => {
-        const container = scrollContainerRef.current;
+    { fetchPolicy: "network-only" },
+  );
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container || !roomId) return;
+
+    // Apollo 3 resolves a failed query with `error`, Apollo 4 rejects, so this
+    // handles both
+    async function loadOlder(before: string | null) {
+      try {
+        const { data: older, error } = await fetchOlderMessages({
+          variables: { roomId, before },
+        });
+        if (error || !older) return;
         if (container) {
           pendingScrollRestoreRef.current = {
             scrollHeight: container.scrollHeight,
@@ -71,25 +82,20 @@ export function useRoomMessages(roomId: string | undefined) {
         ]);
         setHasPreviousPage(older.messages.pageInfo.hasPreviousPage);
         setStartCursor(older.messages.pageInfo.startCursor);
+      } catch {
+        // the next scroll near the top retries
+      } finally {
         fetchingOlderRef.current = false;
         setLoadingOlder(false);
-      },
-      onError: () => {
-        fetchingOlderRef.current = false;
-        setLoadingOlder(false);
-      },
-    },
-  );
+      }
+    }
 
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container || !roomId) return;
     function handleScroll() {
       if (fetchingOlderRef.current || !hasPreviousPage) return;
       if (!container || container.scrollTop > NEAR_TOP_THRESHOLD_PX) return;
       fetchingOlderRef.current = true;
       setLoadingOlder(true);
-      void fetchOlderMessages({ variables: { roomId, before: startCursor } });
+      void loadOlder(startCursor);
     }
     container.addEventListener("scroll", handleScroll);
     return () => container.removeEventListener("scroll", handleScroll);
