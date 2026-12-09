@@ -11,8 +11,8 @@
     "build": "npm run build --workspace=client && npm run build --workspace=server",
     "start": "npm run start --workspace=server",
     "test": "npm run test --workspace=server",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck --workspace=server && npm run typecheck --workspace=client",
@@ -20,7 +20,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
-      "eslint --fix",
+      "oxlint --fix --no-error-on-unmatched-pattern",
       "prettier --write"
     ],
     "*.{json,md}": [
@@ -30,13 +30,10 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.2",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
-    "typescript-eslint": "^8.74.0"
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.1"
   }
 }

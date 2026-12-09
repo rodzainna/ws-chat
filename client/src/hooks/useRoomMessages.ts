@@ -40,7 +40,7 @@ export function useRoomMessages(roomId: string | undefined) {
     if (!data || historyLoaded) return;
     // merge, don't replace: live messages can arrive before history resolves
     scrollAdjustmentRef.current = "initial-load";
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setMessages((prev) => {
       const history = data.messages.edges.map(edgeToChatMessage);
       const historyIds = new Set(history.map((m) => m.id));

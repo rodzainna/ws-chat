@@ -15,7 +15,7 @@ export function useRoomMembers(
   const [members, setMembers] = useState<RoomMemberRow[]>([]);
   useEffect(() => {
     if (!membersData) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setMembers(
       membersData.roomMembers
         .map((member) =>

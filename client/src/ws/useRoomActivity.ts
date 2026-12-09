@@ -38,7 +38,7 @@ export function useRoomActivity(
 
   useEffect(() => {
     if (!activeRoomId) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setActivity((prev) => {
       if (!(activeRoomId in prev)) return prev;
       const next = { ...prev };
