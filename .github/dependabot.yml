@@ -29,7 +29,7 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     ignore:
-      # The app runs on Node 24 (CI, Render, engines), so its types must not run ahead of it.
+      # The app runs on Node 26 (CI, Render, engines), so its types must not run ahead of it.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     commit-message:
