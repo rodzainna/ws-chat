@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -40,7 +40,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/ms": "^2.1.0",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2",
     "prisma": "^7.10.1",

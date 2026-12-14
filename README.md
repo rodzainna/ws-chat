@@ -96,7 +96,7 @@ Authorization is centralized, not duplicated: `canAccessRoom(userId, roomId)` is
 
 ## Running locally
 
-Requires Node 24+ and Docker (for local Postgres).
+Requires Node 26+ and Docker (for local Postgres).
 
 ```bash
 git clone <this repo>
